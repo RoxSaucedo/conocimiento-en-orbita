@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividad · Conocimiento en Órbita</title>
+<style>
+  :root{ --paper:#f7f8f8; --paper-soft:#eef1f2; --ink:#1d2427; --ink-soft:#52585a; --line:#d7dcde; --blue:#0E76BD; --blue-ink:#0a5a8f; --focus:#D47F3D; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --paper:#15191b; --paper-soft:#1e2427; --ink:#eef1f2; --ink-soft:#b8c0c4; --line:#333b40; --blue:#3a9ad9; --blue-ink:#6fb6e6; } }
+  :root[data-theme="dark"]{ --paper:#15191b; --paper-soft:#1e2427; --ink:#eef1f2; --ink-soft:#b8c0c4; --line:#333b40; --blue:#3a9ad9; --blue-ink:#6fb6e6; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', system-ui, sans-serif; line-height:1.6; }
+  .wrap{ max-width:720px; margin:0 auto; padding:28px 16px 56px; }
+  a.volver{ color:var(--blue); font-weight:600; text-decoration:none; }
+  a.volver:hover{ text-decoration:underline; }
+  .card{ margin-top:18px; background:var(--paper-soft); border:1px solid var(--line); border-left:6px solid var(--c, var(--blue)); border-radius:12px; padding:22px; }
+  .fecha{ display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .badge{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:64px; padding:6px 8px; border-radius:8px; color:#fff; background:var(--c, var(--blue)); }
+  .badge .mon{ font-size:.7rem; letter-spacing:.08em; font-weight:700; }
+  .badge .day{ font-size:1.1rem; font-weight:800; }
+  .cat{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:700; }
+  h1{ font-size:1.5rem; line-height:1.25; margin:6px 0 12px; }
+  p.linea{ margin:0 0 8px; color:var(--ink); }
+  p.linea.sec{ color:var(--ink-soft); font-size:.95rem; }
+  .vacio{ padding:24px; text-align:center; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="volver" href="index.html#agenda">← Volver a la agenda</a>
+  <section id="contenido" class="card" aria-live="polite"></section>
+</main>
+<script>
+(function(){
+  var ACTIVIDADES = [{"id": "a01", "cat": "expo", "start": "2026-11-01", "end": "2026-11-30", "color": "#6B1E23", "mon": "NOV", "day": "01–30", "title": "Muestras de la Biblioteca del Congreso de la Nación (BCN)", "lines": ["Espacio Cultural BCN · Alsina 1835, CABA · Todo el mes", "Presentaciones de colecciones documentales rescatadas y talleres de mediación de lectura."]}, {"id": "a02", "cat": "extension", "start": "2026-11-01", "end": "2026-11-30", "color": "#5B3F8C", "mon": "NOV", "day": "01–30", "title": "Ciclos de extensión cultural de la Red de Bibliotecas Públicas", "lines": ["Noviembre y diciembre de 2026 · Sedes como la Biblioteca Ricardo Güiraldes (Talcahuano 1261, Retiro) · Gratis", "Clubes de lectura, talleres y teatro leído."]}, {"id": "a03", "cat": "expo", "start": "2026-11-02", "end": "2026-11-08", "color": "#6B1E23", "mon": "NOV", "day": "02–08", "title": "Semana del Patrimonio de la Ciudad", "lines": ["Diversos espacios culturales e institucionales de CABA", "Actividades públicas sobre preservación, puesta en valor y comunicación de bienes culturales tangibles e intangibles."]}, {"id": "a04", "cat": "charla", "start": "2026-11-03", "end": "2026-11-03", "color": "#0B9345", "mon": "NOV", "day": "03", "title": "Disertación: “Recuperación patrimonial. Abordaje de los Archivos Históricos Escolares desde la Biblioteca”", "lines": ["Martes 3 de noviembre · 19:30 hs · IFTS 13, Av. Juan Bautista Alberdi N.° 163, Caballito · Presencial · Gratuito", "A cargo de las profesoras María Inés Mori y Patricia Morales. Se enmarca en la Semana del Patrimonio 2026. Inscripción previa: formulario de inscripción ↗."]}, {"id": "a05", "cat": "charla", "start": "2026-11-05", "end": "2026-11-06", "color": "#0B9345", "mon": "NOV", "day": "05–06", "title": "24.ª Jornada sobre la Biblioteca Digital Universitaria (JBDU)", "lines": ["Jueves 5 y viernes 6 de noviembre · 10:00 a 17:25 hs (acreditación desde las 9:30) · Consejo Interuniversitario Nacional (CIN), Ecuador 871, CABA", "Tema: Bibliotecas universitarias y el futuro de la educación superior. Ver el programa ↗ · Inscripción ↗"]}, {"id": "a06", "cat": "redes", "start": "2026-11-11", "end": "2026-11-30", "color": "#0F766E", "mon": "NOV", "day": "11–30", "title": "Encuentros de Redes Federales y Bibliotecas Pedagógicas", "lines": ["Biblioteca Nacional de Maestros y sedes de articulación jurisdiccional", "Jornadas de trabajo para referentes del Programa BERA y bibliotecas escolares y pedagógicas. Fecha exacta a confirmar (mediados o fines de noviembre)."]}, {"id": "a07", "cat": "charla", "start": "2026-11-13", "end": "2026-11-13", "color": "#0B9345", "mon": "NOV", "day": "13", "title": "VideoBardo: presentación de Bardo, revista de poesía #10 (2.ª etapa)", "lines": ["Jueves 13 de noviembre · 18:00 hs · Biblioteca Nacional Mariano Moreno, Agüero 2502, CABA", "Presentación de la segunda etapa de la revista dedicada a Alfonsina Storni, y pre-lanzamiento de la Selección Argentina de Poetas por Bardo 30 años, con los 22 mejores jugadores poéticos de la actualidad. Conforman VideoBardo: Javier Robledo, Tom Konyves, Susana Szwarc, Claudio Mangifesta, Juan A. Italiano, Fausto Grossi, Claudia Kozak y Tchello de Barros."]}, {"id": "a08", "cat": "charla", "start": "2026-11-16", "end": "2026-11-16", "color": "#0B9345", "mon": "NOV", "day": "16", "title": "Workshop «Bibliotecas sin fronteras: IA, colaboración y retos compartidos»", "lines": ["Lunes 16 de noviembre · 16:00 a 18:00 hs · Sede ABGRA, Paraná 918, 2.° piso, CABA", "A cargo de Brian Rosenblum (Institute for Globally Engaged Librarianship, KU Libraries, University of Kansas) · Organiza ABGRA · Evento en inglés con interpretación simultánea · Libre, gratuito y sin inscripción previa"]}, {"id": "a09", "cat": "expo", "start": "2026-11-17", "end": "2026-11-17", "color": "#6B1E23", "mon": "NOV", "day": "17", "title": "Recorrido por la exposición “Conservar el tiempo: el trabajo de conservación y restauración en la Biblioteca Nacional”", "lines": ["Martes 17 de noviembre · 18:00 hs · Biblioteca Nacional (punto de encuentro a confirmar por correo) · Libre y gratuito, con inscripción previa", "XI Jornada Preservarte «Mg. Carmen Silva». Recorrido a cargo de las licenciadas Victoria López Alcoba y Flavia Ávila. Ver la exposición ↗ · Inscripción ↗"]}, {"id": "a10", "cat": "charla", "start": "2026-11-18", "end": "2026-11-18", "color": "#0B9345", "mon": "NOV", "day": "18", "title": "Jornada por el Día de la Tradición (en el marco de la exposición “Vidas de Hernández”)", "lines": ["Miércoles 18 de noviembre · 18:00 hs · Biblioteca Nacional Mariano Moreno, Agüero 2502, CABA", "Recorrido por las facetas de la vida de José Hernández: su trayectoria como periodista y escritor, su pertenencia a la masonería y el proceso que llevó a la ley del Día de la Tradición. Participan Fernando Bogado, Juan Ignacio Pisano, Diego Huberman y Matías Casas."]}, {"id": "a11", "cat": "feria", "start": "2026-11-18", "end": "2026-11-18", "color": "#D47F3D", "mon": "NOV", "day": "18", "title": "Feria de Libros del Parque Rivadavia", "lines": ["Miércoles 18 de noviembre · desde las 11:00 hs · Beauchef 100, Caballito, CABA · Acceso libre", "Ediciones especiales: intercambio, canje y coleccionismo bibliográfico."]}, {"id": "a12", "cat": "extension", "start": "2026-11-19", "end": "2026-11-19", "color": "#5B3F8C", "mon": "NOV", "day": "19", "title": "Cuentos que florecen", "lines": ["Jueves 19 de noviembre · 17:00 hs · Biblioteca Nacional Mariano Moreno, Agüero 2502, CABA · En caso de lluvia, Salón Comunitario", "A partir de la lectura de “Cascaritas de naranja”, de Nathalie Jarast y Natalí Barbani, se exploran los vínculos entre historias y naturaleza, con un taller en el que los chicos siembran semillas en sus macetas y las decoran para llevarlas a casa. Organiza: Centro de Literatura Infantil y Juvenil de la Biblioteca Nacional."]}, {"id": "a13", "cat": "feria", "start": "2026-11-21", "end": "2026-11-21", "color": "#D47F3D", "mon": "NOV", "day": "21", "title": "La Noche de las Librerías 2026", "lines": ["Sábado 21 de noviembre · desde las 18:00 hs · Principales avenidas de CABA (Corrientes, San Telmo, Palermo) · Gratis", "Charlas con autores, talleres y debates editoriales."]}, {"id": "a14", "cat": "expo", "start": "2026-12-07", "end": "2026-12-31", "color": "#6B1E23", "mon": "DIC", "day": "07–31", "title": "Exposición: “El milagro de las tintas”. Colección de historieta y humor gráfico de la Biblioteca Nacional", "lines": ["Biblioteca Nacional Mariano Moreno · Agüero 2502, CABA", "Muestra abierta al público de tesoros hemerográficos, revistas históricas y colecciones de humor gráfico."]}, {"id": "a15", "cat": "feria", "start": "2026-12-12", "end": "2026-12-12", "color": "#D47F3D", "mon": "DIC", "day": "12", "title": "Feria de Libros del Parque Rivadavia", "lines": ["Sábado 12 de diciembre · desde las 11:00 hs · Beauchef 100, Caballito, CABA · Acceso libre", "Ediciones especiales: intercambio, canje y coleccionismo bibliográfico."]}, {"id": "a16", "cat": "expo", "start": "2026-12-31", "end": "2026-12-31", "color": "#6B1E23", "mon": "DIC", "day": "31", "title": "Exposición: “Arte, publicidad y diseño: la historia del afiche moderno”", "lines": ["Biblioteca Nacional Mariano Moreno · Agüero 2502, CABA · Vigente hasta el 31 de diciembre", "Recorrido por archivos visuales, gráficos y soportes impresos de valor patrimonial."]}];
+  var COLORES = {'formacion':'#0E76BD','charla':'#0B9345','expo':'#6B1E23','feria':'#D47F3D','extension':'#5B3F8C','redes':'#0F766E'};
+  var id = new URLSearchParams(window.location.search).get('id');
+  var box = document.getElementById('contenido');
+  var a = ACTIVIDADES.filter(function(x){ return x.id === id; })[0];
+  if (!a){
+    box.innerHTML = '<p class="vacio">No encontramos esa actividad. Volvé a la agenda para ver las próximas.</p>';
+    return;
+  }
+  document.title = a.title + ' · Conocimiento en Órbita';
+  var c = a.color || COLORES[a.cat] || '#0E76BD';
+  box.style.setProperty('--c', c);
+  var html = '';
+  html += '<div class="fecha"><span class="badge"><span class="mon">' + a.mon + '</span><span class="day">' + a.day + '</span></span>';
+  html += '<span class="cat">Agenda · IFTS N.º 13</span></div>';
+  html += '<h1>' + a.title.replace(/</g,'&lt;') + '</h1>';
+  a.lines.forEach(function(l, i){
+    html += '<p class="linea' + (i>0 ? ' sec' : '') + '">' + l.replace(/</g,'&lt;') + '</p>';
+  });
+  box.innerHTML = html;
+})();
+</script>
+</body>
+</html>
